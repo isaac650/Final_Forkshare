@@ -27,7 +27,7 @@ function LoginForm() {
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
-      <h2>Log In</h2>
+      <h1>Log In</h1>
       {error && <div className="auth-error">{error}</div>}
 
       <label htmlFor="login-email">Email</label>

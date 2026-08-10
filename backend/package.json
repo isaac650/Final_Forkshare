@@ -1,23 +1,30 @@
 {
-    "name": "forkshare-backend",
-    "version": "1.0.0",
-    "description": "ForkShare backend - Node + Express + MongoDB (native driver) + Passport",
-    "main": "server.js",
-    "type": "commonjs",
-    "scripts": {
-        "start": "node server.js",
-        "dev": "nodemon server.js"
-    },
-    "dependencies": {
-        "bcryptjs": "^2.4.3",
-        "dotenv": "^16.4.5",
-        "express": "^4.19.2",
-        "express-session": "^1.18.0",
-        "mongodb": "^7.5.0",
-        "passport": "^0.7.0",
-        "passport-local": "^1.0.0"
-    },
-    "devDependencies": {
-        "nodemon": "^3.1.4"
-    }
+  "name": "forkshare-backend",
+  "version": "1.0.0",
+  "description": "ForkShare backend - Node + Express + MongoDB (native driver) + Passport",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mongodb": "^7.5.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.1",
+    "eslint": "^9.9.1",
+    "nodemon": "^3.1.4",
+    "prettier": "^3.3.3"
+  }
 }

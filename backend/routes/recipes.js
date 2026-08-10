@@ -49,7 +49,9 @@ router.post('/', ensureAuth, async (req, res) => {
     const { title, ingredients, steps, prepTime, category, imageUrl } = req.body;
 
     if (!title || !ingredients || !steps || !prepTime || !category) {
-      return res.status(400).json({ error: 'title, ingredients, steps, prepTime, and category are required' });
+      return res
+        .status(400)
+        .json({ error: 'title, ingredients, steps, prepTime, and category are required' });
     }
 
     const db = getDB();

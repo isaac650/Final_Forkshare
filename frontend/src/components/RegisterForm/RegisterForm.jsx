@@ -28,7 +28,7 @@ function RegisterForm() {
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
-      <h2>Create Account</h2>
+      <h1>Create Account</h1>
       {error && <div className="auth-error">{error}</div>}
 
       <label htmlFor="register-name">Name</label>

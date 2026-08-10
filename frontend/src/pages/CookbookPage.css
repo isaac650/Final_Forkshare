@@ -1,23 +1,23 @@
 .cookbook-page {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 32px 24px 60px;
-  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  font-family: var(--font-body);
 }
 
 .cookbook-page h1 {
-  font-family: Georgia, serif;
-  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  margin: 0 0 var(--space-5);
 }
 
 .cookbook-page__status,
 .cookbook-page__error {
-  color: #6b6b6b;
+  color: var(--color-text-muted);
   font-size: 0.95rem;
 }
 
 .cookbook-page__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  gap: var(--space-5);
 }

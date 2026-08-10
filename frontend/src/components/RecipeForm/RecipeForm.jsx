@@ -23,8 +23,14 @@ function RecipeForm({ initialRecipe, onSubmit, submitLabel }) {
       title,
       category,
       prepTime: Number(prepTime),
-      ingredients: ingredients.split('\n').map((line) => line.trim()).filter(Boolean),
-      steps: steps.split('\n').map((line) => line.trim()).filter(Boolean),
+      ingredients: ingredients
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean),
+      steps: steps
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean),
       imageUrl: imageUrl || null,
     };
 
@@ -39,7 +45,7 @@ function RecipeForm({ initialRecipe, onSubmit, submitLabel }) {
 
   return (
     <form className="recipe-form" onSubmit={handleSubmit}>
-      <h2>{submitLabel === 'Save Changes' ? 'Edit Recipe' : 'Submit a Recipe'}</h2>
+      <h1>{submitLabel === 'Save Changes' ? 'Edit Recipe' : 'Submit a Recipe'}</h1>
       {error && <div className="form-error">{error}</div>}
 
       <label htmlFor="recipe-title">Title</label>
@@ -54,7 +60,11 @@ function RecipeForm({ initialRecipe, onSubmit, submitLabel }) {
       <div className="form-row">
         <div>
           <label htmlFor="recipe-category">Category</label>
-          <select id="recipe-category" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <select
+            id="recipe-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {c.charAt(0).toUpperCase() + c.slice(1)}

@@ -22,7 +22,7 @@ function Navbar() {
         </Link>
         {user && (
           <>
-            <Link to="/submit" className="navbar-link">
+            <Link to="/submit" className="navbar-link navbar-link--cta">
               Submit Recipe
             </Link>
             <Link to="/cookbook" className="navbar-link">
@@ -42,7 +42,7 @@ function Navbar() {
             <Link to="/login" className="navbar-link">
               Log In
             </Link>
-            <Link to="/register" className="navbar-link">
+            <Link to="/register" className="navbar-link navbar-link--cta">
               Register
             </Link>
           </>

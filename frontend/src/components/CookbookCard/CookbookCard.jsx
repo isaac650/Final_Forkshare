@@ -1,10 +1,11 @@
-
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import RecipeCard from '../RecipeCard/RecipeCard';
 import './CookbookCard.css';
 
 function CookbookEntryCard({ entry, onUpdateNotes, onDelete }) {
-  const { _id, title, category, imageUrl, notes, addedAt } = entry;
+  const { _id, recipeId, title, category, imageUrl, notes, addedAt } = entry;
   const [isEditing, setIsEditing] = useState(false);
   const [draftNotes, setDraftNotes] = useState(notes || '');
   const [saving, setSaving] = useState(false);
@@ -32,22 +33,28 @@ function CookbookEntryCard({ entry, onUpdateNotes, onDelete }) {
 
   return (
     <div className="cookbook-entry-card">
-      <RecipeCard title={title} category={category} imageUrl={imageUrl} />
+      <Link to={`/recipes/${recipeId}`} className="cookbook-entry-card__link">
+        <RecipeCard title={title} category={category} imageUrl={imageUrl} />
+      </Link>
 
       <div className="cookbook-entry-card__info">
         {isEditing ? (
           <>
+            <label className="visually-hidden" htmlFor={`notes-${_id}`}>
+              Notes for {title}
+            </label>
             <textarea
+              id={`notes-${_id}`}
               className="cookbook-entry-card__notes-input"
               value={draftNotes}
               onChange={(e) => setDraftNotes(e.target.value)}
               rows={2}
             />
             <div className="cookbook-entry-card__actions">
-              <button onClick={handleSave} disabled={saving}>
+              <button type="button" onClick={handleSave} disabled={saving}>
                 {saving ? 'Saving...' : 'Save'}
               </button>
-              <button onClick={handleCancel} disabled={saving}>
+              <button type="button" onClick={handleCancel} disabled={saving}>
                 Cancel
               </button>
             </div>
@@ -55,10 +62,15 @@ function CookbookEntryCard({ entry, onUpdateNotes, onDelete }) {
         ) : (
           <>
             {notes && <p className="cookbook-entry-card__notes">{notes}</p>}
-            <button className="cookbook-entry-card__edit-btn" onClick={() => setIsEditing(true)}>
+            <button
+              type="button"
+              className="cookbook-entry-card__edit-btn"
+              onClick={() => setIsEditing(true)}
+            >
               Edit notes
             </button>
             <button
+              type="button"
               className="cookbook-entry-card__delete-btn"
               onClick={handleDelete}
               disabled={deleting}
@@ -75,5 +87,19 @@ function CookbookEntryCard({ entry, onUpdateNotes, onDelete }) {
     </div>
   );
 }
+
+CookbookEntryCard.propTypes = {
+  entry: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    recipeId: PropTypes.string.isRequired,
+    title: PropTypes.string,
+    category: PropTypes.string,
+    imageUrl: PropTypes.string,
+    notes: PropTypes.string,
+    addedAt: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]),
+  }).isRequired,
+  onUpdateNotes: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired,
+};
 
 export default CookbookEntryCard;

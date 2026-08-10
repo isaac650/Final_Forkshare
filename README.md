@@ -49,17 +49,15 @@ cd ForkShare
 cd backend
 npm install
 cp .env.example .env
-
+```
 
 Edit `.env` with your own values:
 
 ```
-
 MONGO_URI=mongodb://localhost:27017/forkshare
 SESSION_SECRET=your-own-random-string-here
 PORT=3000
-
-````
+```
 
 (If using MongoDB Atlas instead of local Mongo, replace `MONGO_URI` with your Atlas connection string, including the database name, e.g. `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/forkshare?retryWrites=true&w=majority`.)
 
@@ -67,7 +65,7 @@ Start the backend:
 
 ```bash
 npm run dev
-````
+```
 
 You should see:
 
@@ -76,7 +74,18 @@ Connected to MongoDB (forkshare database)
 ForkShare backend running on http://localhost:3000
 ```
 
-### 3. Set up the frontend
+### 3. Seed the database (optional but recommended)
+
+The `recipes` collection needs data to browse. In a separate terminal, from the `backend` folder, seed it with 1,200+ synthetic recipes:
+
+```bash
+cd backend
+npm run seed
+```
+
+This populates `recipes` with generated recipes (and creates two placeholder authors if no users exist yet).
+
+### 4. Set up the frontend
 
 In a separate terminal:
 
@@ -88,9 +97,21 @@ npm run dev
 
 Vite will start on `http://localhost:5173` and proxy `/api` requests to the backend on port 3000.
 
-### 4. Use the app
+### 5. Use the app
 
 Open `http://localhost:5173` in your browser. Register an account, submit a recipe, browse, and save recipes to your cookbook.
+
+## Development
+
+Both `frontend` and `backend` have ESLint and Prettier configured:
+
+```bash
+npm run lint          # check for lint errors
+npm run format        # auto-format all files
+npm run format:check  # check formatting without writing
+```
+
+Run these from inside `frontend/` or `backend/` respectively.
 
 ## Public Deployment
 

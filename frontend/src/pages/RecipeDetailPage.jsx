@@ -1,14 +1,19 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { api } from '../api';
+import { useAuth } from '../context/AuthContext';
 import './RecipeDetailPage.css';
 
 function RecipeDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [recipe, setRecipe] = useState(null);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   useEffect(() => {
     api
@@ -28,6 +33,21 @@ function RecipeDetailPage() {
       .finally(() => setSaving(false));
   };
 
+  const handleDelete = () => {
+    const confirmed = window.confirm(`Delete "${recipe.title}"? This can't be undone.`);
+    if (!confirmed) return;
+
+    setDeleting(true);
+    setDeleteError('');
+    api
+      .delete(`/recipes/${id}`)
+      .then(() => navigate('/'))
+      .catch((err) => {
+        setDeleteError(err.message);
+        setDeleting(false);
+      });
+  };
+
   if (error) {
     return <p className="recipe-page__error">{error}</p>;
   }
@@ -36,25 +56,47 @@ function RecipeDetailPage() {
     return <p className="recipe-page__loading">Loading recipe...</p>;
   }
 
+  const isOwner = user && recipe.author && user.id === recipe.author;
+
   return (
     <div className="recipe-page">
-      <img
-        src={recipe.imageUrl || '/placeholder-recipe.png'}
-        alt={recipe.title}
-        className="recipe-page__image"
-      />
+      {recipe.imageUrl ? (
+        <img src={recipe.imageUrl} alt={recipe.title} className="recipe-page__image" />
+      ) : (
+        <div className="recipe-page__image recipe-page__image--placeholder">No photo</div>
+      )}
 
       <h1 className="recipe-page__title">{recipe.title}</h1>
       <span className="recipe-page__category">{recipe.category}</span>
 
-      <button
-        className="recipe-page__save-button"
-        onClick={handleSaveToCookbook}
-        disabled={saving}
-      >
-        {saving ? 'Saving...' : '♡ Save to Cookbook'}
-      </button>
+      <div className="recipe-page__actions">
+        <button
+          type="button"
+          className="recipe-page__save-button"
+          onClick={handleSaveToCookbook}
+          disabled={saving}
+        >
+          {saving ? 'Saving...' : '♡ Save to Cookbook'}
+        </button>
+
+        {isOwner && (
+          <>
+            <Link to={`/recipes/${id}/edit`} className="recipe-page__edit-button">
+              Edit Recipe
+            </Link>
+            <button
+              type="button"
+              className="recipe-page__delete-button"
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? 'Deleting...' : 'Delete Recipe'}
+            </button>
+          </>
+        )}
+      </div>
       {saveMessage && <p className="recipe-page__save-message">{saveMessage}</p>}
+      {deleteError && <p className="recipe-page__error">{deleteError}</p>}
 
       <section>
         <h2>Prep Time</h2>

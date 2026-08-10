@@ -10,19 +10,27 @@
   background: #f2f2f0;
 }
 
+.recipe-card__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
 .recipe-card__content {
   padding: 10px 14px;
 }
 
 .recipe-card__title {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 1rem;
   margin: 0 0 4px;
 }
 
 .recipe-card__category {
   font-size: 0.75rem;
-  color: #b5502e;
+  color: var(--color-accent);
   text-transform: capitalize;
   display: block;
 }
