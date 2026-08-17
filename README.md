@@ -118,15 +118,15 @@ Run these from inside `frontend/` or `backend/` respectively.
 
 ## Public Deployment
 
-- **Live URL:** (https://final-forkshare.onrender.com)
+https://final-forkshare.onrender.com
 
 ## Demo Video
 
-- **Live URL:** (https://youtu.be/ectiQBQ-bZc?si=BEXA1Wf6llvf-naT)
+https://youtu.be/ectiQBQ-bZc?si=BEXA1Wf6llvf-naT
 
 ## Project Google Slides
 
-- **Live URL:** (https://docs.google.com/presentation/d/1BhmyBhrVEl9Q96rzSeMc0F3hv3xB2cIJCZkoJy3ooFg/edit?usp=sharing)
+https://docs.google.com/presentation/d/1BhmyBhrVEl9Q96rzSeMc0F3hv3xB2cIJCZkoJy3ooFg/edit?usp=sharing
 
 ## License
 
