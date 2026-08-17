@@ -21,6 +21,7 @@ This repository is the **Final Project** iteration on that same application, foc
 - **Claire** implemented the browse/search/filter experience and full CRUD on the `cookbook` collection (save, update notes/ratings, remove saved recipes).
 
 ## Screenshot
+
 ![ForkShare Browse page](./docs/screenshot_new.png)
 
 ## Tech Stack
@@ -117,7 +118,7 @@ Run these from inside `frontend/` or `backend/` respectively.
 
 ## Public Deployment
 
-- **Live URL:** _[to be updated once the new Render service for this repo is live]_
+- **Live URL:** (https://final-forkshare.onrender.com)
 
 ## License
 
