@@ -26,7 +26,14 @@ function CookbookPage() {
           )
         );
       })
+<<<<<<< HEAD
       .catch((err) => setError(err.message));
+=======
+      .catch((err) => {
+        setError(err.message);
+        throw err;
+      });
+>>>>>>> feat/ahmed
   };
 
   const handleDeleteEntry = (entryId) => {
@@ -35,7 +42,14 @@ function CookbookPage() {
       .then(() => {
         setEntries((prev) => prev.filter((entry) => entry._id !== entryId));
       })
+<<<<<<< HEAD
       .catch((err) => setError(err.message));
+=======
+      .catch((err) => {
+        setError(err.message);
+        throw err;
+      });
+>>>>>>> feat/ahmed
   };
 
   return (

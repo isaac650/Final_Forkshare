@@ -12,17 +12,37 @@ function BrowsePage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+<<<<<<< HEAD
+=======
+    const controller = new AbortController();
+>>>>>>> feat/ahmed
     const params = new URLSearchParams();
     if (search) params.set('search', search);
     if (category) params.set('category', category);
     if (maxTime) params.set('maxTime', maxTime);
 
     setLoading(true);
+<<<<<<< HEAD
     api
       .get(`/recipes?${params.toString()}`)
       .then((data) => setRecipes(data))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
+=======
+    setError('');
+    api
+      .get(`/recipes?${params.toString()}`, { signal: controller.signal })
+      .then((data) => setRecipes(data))
+      .catch((err) => {
+        if (err.name !== 'AbortError') setError(err.message);
+      })
+      .finally(() => {
+        // An aborted older request must not hide the loading state of its replacement.
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+>>>>>>> feat/ahmed
   }, [search, category, maxTime]);
 
   return (

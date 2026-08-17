@@ -13,9 +13,20 @@ function CookbookEntryCard({ entry, onUpdateNotes, onDelete }) {
 
   const handleSave = async () => {
     setSaving(true);
+<<<<<<< HEAD
     await onUpdateNotes(_id, draftNotes);
     setSaving(false);
     setIsEditing(false);
+=======
+    try {
+      await onUpdateNotes(_id, draftNotes);
+      setIsEditing(false);
+    } catch {
+      // CookbookPage displays the request error; keep the draft available for a retry.
+    } finally {
+      setSaving(false);
+    }
+>>>>>>> feat/ahmed
   };
 
   const handleCancel = () => {
@@ -28,7 +39,16 @@ function CookbookEntryCard({ entry, onUpdateNotes, onDelete }) {
     if (!confirmed) return;
 
     setDeleting(true);
+<<<<<<< HEAD
     await onDelete(_id);
+=======
+    try {
+      await onDelete(_id);
+    } catch {
+      // The page displays the error; allow the user to retry the removal.
+      setDeleting(false);
+    }
+>>>>>>> feat/ahmed
   };
 
   return (
@@ -102,4 +122,8 @@ CookbookEntryCard.propTypes = {
   onDelete: PropTypes.func.isRequired,
 };
 
+<<<<<<< HEAD
 export default CookbookEntryCard;
+=======
+export default CookbookEntryCard;
+>>>>>>> feat/ahmed

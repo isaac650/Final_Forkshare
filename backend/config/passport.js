@@ -10,7 +10,12 @@ passport.use(
     async (email, password, done) => {
       try {
         const db = getDB();
+<<<<<<< HEAD
         const user = await db.collection('users').findOne({ email });
+=======
+        const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+        const user = await db.collection('users').findOne({ email: normalizedEmail });
+>>>>>>> feat/ahmed
 
         if (!user) {
           return done(null, false, { message: 'Incorrect email or password.' });
