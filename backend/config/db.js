@@ -9,9 +9,20 @@ async function connectDB() {
   client = new MongoClient(process.env.MONGO_URI);
   await client.connect();
 
+<<<<<<< HEAD
   // Database name comes from the URI path, or default to 'forkshare'
   db = client.db('forkshare');
 
+=======
+  db = client.db('forkshare');
+
+  // Database constraints protect against races that application-level checks cannot prevent.
+  await Promise.all([
+    db.collection('users').createIndex({ email: 1 }, { unique: true }),
+    db.collection('cookbookEntries').createIndex({ userId: 1, recipeId: 1 }, { unique: true }),
+  ]);
+
+>>>>>>> feat/ahmed
   console.log('Connected to MongoDB (forkshare database)');
   return db;
 }

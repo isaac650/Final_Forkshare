@@ -72,6 +72,12 @@ router.post('/', ensureAuth, async (req, res) => {
 
     res.status(201).json(mergeCookbookEntry({ _id: result.insertedId, ...entry }, recipe));
   } catch (err) {
+<<<<<<< HEAD
+=======
+    if (err?.code === 11000) {
+      return res.status(409).json({ error: 'This recipe is already in your cookbook' });
+    }
+>>>>>>> feat/ahmed
     res.status(500).json({ error: err.message });
   }
 });

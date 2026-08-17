@@ -8,9 +8,17 @@ const router = express.Router();
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
+<<<<<<< HEAD
     const { email, password, name } = req.body;
 
     if (!email || !password || !name) {
+=======
+    const { password } = req.body;
+    const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+
+    if (!email || typeof password !== 'string' || password.length < 6 || !name) {
+>>>>>>> feat/ahmed
       return res.status(400).json({ error: 'name, email, and password are required' });
     }
 
@@ -36,6 +44,12 @@ router.post('/register', async (req, res) => {
       return res.status(201).json({ id: newUser._id, name, email });
     });
   } catch (err) {
+<<<<<<< HEAD
+=======
+    if (err?.code === 11000) {
+      return res.status(409).json({ error: 'An account with that email already exists' });
+    }
+>>>>>>> feat/ahmed
     console.error(err);
     res.status(500).json({ error: 'Server error during registration' });
   }
