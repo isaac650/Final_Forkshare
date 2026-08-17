@@ -29,7 +29,8 @@
 }
 
 .recipe-page__category {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
