@@ -1,0 +1,67 @@
+.recipe-form {
+  max-width: 640px;
+  margin: var(--space-7) auto;
+  padding: var(--space-6);
+  font-family: var(--font-body);
+}
+
+.recipe-form h1 {
+  font-family: var(--font-heading);
+  margin: 0 0 var(--space-5);
+}
+
+.recipe-form label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+.recipe-form input,
+.recipe-form select,
+.recipe-form textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid #999;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.recipe-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.recipe-form .form-row {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.recipe-form .form-row > div {
+  flex: 1;
+}
+
+.recipe-form .submit-button {
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recipe-form .submit-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.recipe-form .form-error {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.85rem;
+  margin-top: var(--space-4);
+}
